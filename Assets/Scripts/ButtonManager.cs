@@ -21,7 +21,7 @@ public class ButtonManager : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     [SerializeField] private GameObject buttonPrefab;
     [SerializeField] private RectTransform buttonSpawnArea;
-    [SerializeField] private int poolSize = 5;
+    [SerializeField] private int poolSize = 3;
     //How long it takes for another button to spawn, currently randomizes from 0.8f to 2f
     [SerializeField] private float minSpawnDelay = 0.8f;
     [SerializeField] private float maxSpawnDelay = 2f;

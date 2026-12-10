@@ -8,17 +8,39 @@ public enum ZoneType
 public class EnemyManager : MonoBehaviour
 {
     [SerializeField] private PlayerController playerController;
-    [SerializeField] private Enemy currentEnemy;
     [SerializeField] private HUD hud;
     [SerializeField] public float enemyMaxHealth = 500f;
     public float currentEnemyHealth;
     public int currentEnemyCoins = 10;
+    public ZoneType zoneType;
 
     private void Awake()
     {
         currentEnemyHealth = enemyMaxHealth;
     }
-
+    public void UpdateZone(ZoneType zone)
+    {
+        switch (zone)
+        {
+            case ZoneType.Beginner:
+                enemyMaxHealth = 500;
+                currentEnemyCoins = 10;
+                break;
+            case ZoneType.Intermediate:
+                enemyMaxHealth = 1000;
+                currentEnemyCoins = 20;
+                break;
+            case ZoneType.Hard:
+                enemyMaxHealth = 2000;
+                currentEnemyCoins = 30;
+                break;
+            case ZoneType.Boss:
+                enemyMaxHealth = 10000;
+                break;
+            default:
+                break;
+        }
+    }
     public void DamageEnemy(float damage)
     {
         currentEnemyHealth -= damage;
@@ -28,16 +50,9 @@ public class EnemyManager : MonoBehaviour
 
         if (currentEnemyHealth == 0)
         {
-            print("Player killed current enemy");
             OnEnemyDeath();
         }
     }
-    /*
-    public void UpdateEnemyMaxHealth()
-    {
-
-    }
-    */
     public void OnEnemyDeath()
     {
         playerController.currentCoins += currentEnemyCoins;

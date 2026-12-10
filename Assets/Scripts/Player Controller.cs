@@ -15,9 +15,9 @@ public class PlayerController : MonoBehaviour
         comboMultiplier = Mathf.Min(1f + (gameManager.comboMeter * 0.1f), 2.5f);
     }
 
-    public void DealDamage()
+    public void DealDamage(int hitType)
     {
-        currentDamage = Mathf.RoundToInt(playerDamage * comboMultiplier);
+        currentDamage = Mathf.RoundToInt(playerDamage * comboMultiplier * hitType);
 
         enemyManager.DamageEnemy(currentDamage);
     }

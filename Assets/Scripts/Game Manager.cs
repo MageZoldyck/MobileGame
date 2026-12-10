@@ -1,10 +1,12 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private TMP_Text hitTypeText;
     [SerializeField] private PlayerController playerController;
+    [SerializeField] private GameObject hitSlash;
     private int Perfect = 0;
     private int Good = 0;
     private int Miss = 0;
@@ -36,16 +38,33 @@ public class GameManager : MonoBehaviour
 
         playerController.UpdateComboMultiplier();
 
-        if(hitType != HitType.Miss)
+        if(hitType == HitType.Perfect)
         {
-            playerController.DealDamage();
+            hitSlash.SetActive(true);
+            playerController.DealDamage(2);
         }
-
+        else if(hitType != HitType.Miss)
+        {
+            hitSlash.SetActive(true);
+            playerController.DealDamage(1);
+        }
+    
         UpdateHitText();
+
+        StartCoroutine(HitSlash());
     }
 
     private void UpdateHitText()
     {
         hitTypeText.text = "Combo: " + comboMeter + " | Combo Multiplier: " + playerController.comboMultiplier;
+    }
+
+    private IEnumerator HitSlash()
+    {
+        float smallDelay = 0.1f;
+
+        yield return new WaitForSeconds(smallDelay);
+
+        hitSlash.SetActive(false);
     }
 }
