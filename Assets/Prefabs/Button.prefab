@@ -536,10 +536,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Button
   animator: {fileID: 1462622555307266461}
-  buttonManager: {fileID: 0}
   button: {fileID: 6323007196792190524}
   perfectTime: 0.6875
   perfectWindow: 0.1
+  goodWindow: 0.25
 --- !u!1 &9206814346628602943
 GameObject:
   m_ObjectHideFlags: 0

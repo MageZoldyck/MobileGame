@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
-    [SerializeField] public float enemyMaxHealth = 100f;
+    [SerializeField] public float enemyMaxHealth = 500f;
     public float currentEnemyHealth;
     private HUD hud;
 

@@ -2,30 +2,53 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
+/// <summary>
+/// Alec Nguyen
+/// 12/3/2026
+/// Button Manager's role is to create an object pool of buttons and spawn each one at a time
+/// </summary>
+
+//Using enum to define the different hit types
+public enum HitType
+{
+    Perfect, Good, Miss
+}
+
 public class ButtonManager : MonoBehaviour
 {
+    //References to other scripts
     [SerializeField] private PlayerController playerController;
+    [SerializeField] private GameManager gameManager;
     [SerializeField] private GameObject buttonPrefab;
     [SerializeField] private RectTransform buttonSpawnArea;
     [SerializeField] private int poolSize = 5;
+    //How long it takes for another button to spawn, currently randomizes from 0.8f to 2f
     [SerializeField] private float minSpawnDelay = 0.8f;
     [SerializeField] private float maxSpawnDelay = 2f;
-    [SerializeField] private float distanceBetweenButtons = 180f;
+    //How long a button should last on the screen
     [SerializeField] private float buttonLifetime = 1f;
+    //Starting hittype is a miss
+    public HitType hitType = HitType.Miss;
 
     private List<GameObject> buttonPool = new List<GameObject>();
 
+    //Creates the pool of button prefabs then starts a timer to spawn the buttons
     private void Start()
     {
         CreateButtonPool();
         StartCoroutine(SpawnButtons());
     }
 
+    //Creates a new clone of a button from the button prefab, inside the button spawn area
     private void CreateButtonPool()
     {
         for (int i = 0; i < poolSize; i++)
         {
             GameObject newButton = Instantiate(buttonPrefab, buttonSpawnArea);
+
+            Button buttonScript = newButton.GetComponent<Button>();
+            buttonScript.FindButtonManager(this);
+
             newButton.SetActive(false);
 
             buttonPool.Add(newButton);
@@ -50,6 +73,10 @@ public class ButtonManager : MonoBehaviour
 
         if (button != null)
         {
+            Button buttonScript = button.GetComponent<Button>();
+
+            buttonScript.OnExpiration();
+
             button.SetActive(false);
         }
     }
@@ -71,6 +98,10 @@ public class ButtonManager : MonoBehaviour
 
                 buttonRectangle.anchoredPosition = new Vector2(randomX, randomY);
 
+                Button buttonScript = button.GetComponent<Button>();
+
+                buttonScript.ButtonReset();
+
                 button.SetActive(true);
 
                 StartCoroutine(ReturnAfterDelay(button));
@@ -80,17 +111,8 @@ public class ButtonManager : MonoBehaviour
         }
     }
 
-    public void RegisterHit(bool isPerfect)
+    public void RegisterHit(HitType hitType)
     {
-        if (isPerfect)
-        {
-            print("Perfect Hit!");
-            playerController.DealDamage();
-        }
-        else
-        {
-            print("Hit!");
-            playerController.DealDamage();
-        }
+        gameManager.UpdateHit(hitType);
     }
 }
