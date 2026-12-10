@@ -1,12 +1,13 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] public int playerDamage = 10;
-    [SerializeField] public int currentDamage = 0;    
-    [SerializeField] public EnemyManager enemyManager;
+
+    [SerializeField] private EnemyManager enemyManager;
     [SerializeField] private GameManager gameManager;
+    [SerializeField] public int playerDamage = 10;
+    [SerializeField] public int currentDamage = 0;
+    [SerializeField] public int currentCoins = 0;
     public float comboMultiplier = 1f;
 
     public void UpdateComboMultiplier()
