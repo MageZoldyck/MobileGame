@@ -1,5 +1,10 @@
 using UnityEngine;
-
+using System.Collections;
+/// <summary>
+/// Alec Nguyen
+/// 12/16/2026
+/// Button is responsible for handling it's own animator, and determining the hitType based on the time of click
+/// </summary>
 public class Button : MonoBehaviour
 {
     [SerializeField] private Animator animator;
@@ -10,6 +15,7 @@ public class Button : MonoBehaviour
     [SerializeField] private float goodWindow = 0.25f;
     private bool isClicked = false;
 
+    //On awake find the button component and add listener to OnClicked function whenever the button is clicked
     private void Awake()
     {
         button = GetComponentInChildren<UnityEngine.UI.Button>(true);
@@ -20,6 +26,21 @@ public class Button : MonoBehaviour
     {
         buttonManager = manager;
     }
+
+    public void StartButtonLifetime(float lifetime) //starts the button's lifetime
+    {
+        StartCoroutine(ReturnAfterDelay(lifetime));
+    }
+
+    private IEnumerator ReturnAfterDelay(float lifetime) //expires the button after lifetime finishes
+    {
+        yield return new WaitForSeconds(lifetime);
+
+        OnExpiration();
+
+        gameObject.SetActive(false);
+    }
+
 
     //When the button is clicked it determines whether or not the click is Perfect, Good, or Miss
     public void OnClicked()
@@ -37,6 +58,7 @@ public class Button : MonoBehaviour
 
         HitType result;
 
+        //Counts the timing difference and determines whether or not the hit is perfect, good, or miss
         if (timingDifference <= perfectWindow)
         {
             result = HitType.Perfect;
@@ -51,6 +73,8 @@ public class Button : MonoBehaviour
         }
 
         buttonManager.RegisterHit(result);
+
+        gameObject.SetActive(false); //makes the button go away after a successful click
     }
 
     //If the button is not clicked within the lifetime, it will be considered a miss.
@@ -65,6 +89,7 @@ public class Button : MonoBehaviour
         buttonManager.RegisterHit(HitType.Miss);
     }
 
+    //When called turn off isClick and reset animator to the beginning of the animation
     public void ButtonReset()
     {
         isClicked = false;

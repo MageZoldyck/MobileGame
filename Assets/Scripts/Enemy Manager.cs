@@ -1,70 +1,156 @@
 using UnityEngine;
-
+/// <summary>
+/// Alec Nguyen
+/// 12/16/2026
+/// Enemy Manager's role is to make sure the enemy's health, coins, and zone type are properly loaded and updated
+/// </summary>
 public enum ZoneType
 {
-    Beginner, Intermediate, Hard, Boss
+    Beginner, Intermediate, Boss
 }
 
 public class EnemyManager : MonoBehaviour
 {
+    //Stored references
     [SerializeField] private PlayerController playerController;
     [SerializeField] private HUD hud;
-    [SerializeField] public float enemyMaxHealth = 500f;
-    public float currentEnemyHealth;
-    public int currentEnemyCoins = 10;
+    [SerializeField] private Transform enemySpawnPoint;
+    [SerializeField] private UIManager uiManager;
     public ZoneType zoneType;
+    //Stores the other enemies data
+    [SerializeField] private EnemyData beginnerEnemy;
+    [SerializeField] private EnemyData intermediateEnemy;
+    [SerializeField] private EnemyData bossEnemy;
+    private EnemyData currentEnemyData;
+    private GameObject currentEnemy; //gets used later when I instantiate the prefab
+    private Enemy enemy;
+
 
     private void Awake()
     {
-        currentEnemyHealth = enemyMaxHealth;
+        zoneType = ZoneType.Beginner;
+        UpdateZone();
     }
-    public void UpdateZone(ZoneType zone)
+
+    //Load enemy data from the a Scriptable Object containing, name, health, coins and prefab of the enemy
+    public void LoadEnemyData(EnemyData enemyData)
     {
-        switch (zone)
+        currentEnemyData = enemyData;
+
+        SpawnEnemyData();
+
+        hud.UpdateHealthBar(enemy.GetHealthPercentage());
+    }
+
+    //Uses the loaded enemy data to spawn the enemy prefab at a preferred spawn point with 0 rotation
+    public void SpawnEnemyData()
+    {
+        //makes sure multiple enemies aren't on the screen at once
+        if (currentEnemy != null)
+        {
+            Destroy(currentEnemy);
+        }
+
+        currentEnemy = Instantiate(currentEnemyData.enemyPrefab, enemySpawnPoint.position, Quaternion.identity);
+
+        enemy = currentEnemy.GetComponent<Enemy>();
+        enemy.InitializeEnemy(currentEnemyData);
+
+        BossEnemy boss = currentEnemy.GetComponent<BossEnemy>();
+
+        if(boss != null)
+        {
+            boss.InitializeBoss(uiManager);
+            boss.StartBossFight();
+        }
+    }
+
+    //UpdateZone uses a switch statement to change the zone's enemy depending on the zonetype active
+    public void UpdateZone()
+    {
+        switch (zoneType)
         {
             case ZoneType.Beginner:
-                enemyMaxHealth = 500;
-                currentEnemyCoins = 10;
+                LoadEnemyData(beginnerEnemy);
+                uiManager.HideBossTimer();
                 break;
             case ZoneType.Intermediate:
-                enemyMaxHealth = 1000;
-                currentEnemyCoins = 20;
-                break;
-            case ZoneType.Hard:
-                enemyMaxHealth = 2000;
-                currentEnemyCoins = 30;
+
+                LoadEnemyData(intermediateEnemy);
+                uiManager.HideBossTimer();
                 break;
             case ZoneType.Boss:
-                enemyMaxHealth = 10000;
+                LoadEnemyData(bossEnemy);
+                uiManager.ShowBossTimer();
                 break;
             default:
                 break;
         }
     }
+    
+    //All 3 are given to buttons to update the zone type.
+    public void ChangeZoneBeginner()
+    {
+        zoneType = ZoneType.Beginner;
+        UpdateZone();
+    }
+    public void ChangeZoneIntermediate()
+    {
+
+        zoneType = ZoneType.Intermediate;
+        UpdateZone();
+    }
+    public void ChangeZoneBoss()
+    {
+
+        zoneType = ZoneType.Boss;
+        UpdateZone();
+    }
+
+    //Updates the enemy's health based on the damage dealt by the player
     public void DamageEnemy(float damage)
     {
-        currentEnemyHealth -= damage;
-        currentEnemyHealth = Mathf.Clamp(currentEnemyHealth, 0, enemyMaxHealth);
+        //Prevents damaging a dead enemy so they don't repeatedly get coins
+        if(enemy.IsDead())
+        {
+            return;
+        }
 
-        hud.UpdateHealthBar(currentEnemyHealth / enemyMaxHealth);
+        enemy.TakeDamage(damage);
 
-        if (currentEnemyHealth == 0)
+        hud.UpdateHealthBar(enemy.GetHealthPercentage());
+
+        if (enemy.IsDead())
         {
             OnEnemyDeath();
         }
     }
+
+    //When the enemy dies, add coins to player, reset the enemy
     public void OnEnemyDeath()
     {
-        playerController.currentCoins += currentEnemyCoins;
+        playerController.currentCoins += enemy.CoinReward();
 
         hud.UpdateCoins(playerController.currentCoins);
-        
-        ResetEnemy();
+
+        enemy.OnDeath();
+
+        hud.UpdateHealthBar(enemy.GetHealthPercentage());
     }
+
+    //Reset enemy resets the health and updates the UI
     public void ResetEnemy()
     {
-        currentEnemyHealth = enemyMaxHealth;
+        enemy.ResetHealth();
 
-        hud.UpdateHealthBar(currentEnemyHealth / enemyMaxHealth);
+        hud.UpdateHealthBar(enemy.GetHealthPercentage());
+
+        //If the enemy reset is a boss, reset the bossfight
+        BossEnemy boss = currentEnemy.GetComponent<BossEnemy>();
+
+        if (boss != null)
+        {
+            boss.StartBossFight();
+        }
     }
 }

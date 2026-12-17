@@ -1,7 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-
+/// <summary>
+/// Alec Nguyen
+/// 12/16/2026
+/// HUD's role is to Update Health and Coins whenever called
+/// </summary>
 public class HUD : MonoBehaviour
 {
     [SerializeField] private Slider enemyHealthBar;
