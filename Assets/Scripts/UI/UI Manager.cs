@@ -68,7 +68,7 @@ public class UIManager : MonoBehaviour
     //Calls to update the boss timer's number
     public void UpdateBossTimer(float timeLeft)
     {
-        bossTimerText.text = Mathf.CeilToInt(timeLeft).ToString(); //CeilToInt is used to not show 0 when before it's 0
+        bossTimerText.text = "Time Remaining: " + Mathf.CeilToInt(timeLeft).ToString(); //CeilToInt is used to not show 0 when before it's 0
     }
     public void Retry() //Retry boss, show time again
     {

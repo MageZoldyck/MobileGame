@@ -118,11 +118,13 @@ public class EnemyManager : MonoBehaviour
 
         enemy.TakeDamage(damage);
 
-        hud.UpdateHealthBar(enemy.GetHealthPercentage());
-
-        if (enemy.IsDead())
+        if (enemy.IsDead()) //if enemy is dead call death condition
         {
-            OnEnemyDeath();
+            OnEnemyDeath(); 
+        }
+        else //otherwise update their health bar
+        {
+            hud.UpdateHealthBar(enemy.GetHealthPercentage());
         }
     }
 

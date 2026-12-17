@@ -12,20 +12,22 @@ public class Enemy : MonoBehaviour
     protected float currentEnemyHealth;
     protected int currentEnemyCoins;
 
+    //start the enemy and assign scripts variables with data's variables
     public void InitializeEnemy(EnemyData enemyData)
     {
         enemyMaxHealth = enemyData.enemyMaxHealth;
         currentEnemyHealth = enemyData.enemyMaxHealth;
         currentEnemyCoins = enemyData.enemyCoins;
-
     }
 
+    //When damage is taken, remove health from the enemy
     public void TakeDamage(float damage)
     {
         currentEnemyHealth -= damage;
         currentEnemyHealth = Mathf.Clamp(currentEnemyHealth, 0, enemyMaxHealth);
     }
 
+    //When called gets the health percentage to update the UI
     public float GetHealthPercentage()
     {
         return currentEnemyHealth / enemyMaxHealth;
@@ -43,11 +45,13 @@ public class Enemy : MonoBehaviour
 
     }
 
+    //When called change the current enemies health to the max health
     public void ResetHealth()
     {
         currentEnemyHealth = enemyMaxHealth;
     }
 
+    //When called gives out the current enemies coins
     public int CoinReward()
     {
         return currentEnemyCoins;

@@ -11,9 +11,9 @@ public class HUD : MonoBehaviour
     [SerializeField] private Slider enemyHealthBar;
     [SerializeField] private TMP_Text coinsText;
 
+    //On start update the coins to 0
     void Start()
     {
-        UpdateHealthBar(1);
         UpdateCoins(0);
     }
     

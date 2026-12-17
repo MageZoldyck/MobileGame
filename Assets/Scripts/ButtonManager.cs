@@ -17,7 +17,6 @@ public enum HitType
 public class ButtonManager : MonoBehaviour
 {
     //References to other scripts
-    [SerializeField] private PlayerController playerController;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private GameObject buttonPrefab;
     [SerializeField] private RectTransform buttonSpawnArea;
@@ -29,8 +28,6 @@ public class ButtonManager : MonoBehaviour
 
     //How long a button should last on the screen
     [SerializeField] private float buttonLifetime = 1f;
-    //Starting hittype is a miss
-    public HitType hitType = HitType.Miss;
 
     private List<GameObject> buttonPool = new List<GameObject>();
 

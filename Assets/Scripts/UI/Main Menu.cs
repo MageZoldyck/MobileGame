@@ -8,11 +8,13 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class MainMenu : MonoBehaviour
 {
+    //Loads the game scene
     public void PlayGame()
     {
         SceneManager.LoadScene(1);
     }
 
+    //Quits the game
     public void QuitGame()
     {
         Application.Quit();

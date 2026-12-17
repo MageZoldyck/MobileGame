@@ -23,7 +23,6 @@ public class BossEnemy : Enemy
     public void EndBossFight()
     {
         bossFightActive = false;
-        Time.timeScale = 0; //pauses timer to see how much remains
         timeLeft = timeLimit; //resets boss timer
     }
     //Initialize boss gets called by the ui manager to assign it's manager to this script when the boss spawns in
@@ -52,8 +51,6 @@ public class BossEnemy : Enemy
             //defeat conditions, when time reaches 0 end the boss fight
             if(timeLeft <= 0)
             {
-                timeLeft = 0;
-
                 uiManager.ShowDefeat();
                 EndBossFight();
             }

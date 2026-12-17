@@ -1,6 +1,5 @@
-using System.Runtime.CompilerServices;
-using TMPro;
 using UnityEngine;
+using TMPro;
 
 /// <summary>
 /// Alec Nguyen
@@ -9,7 +8,7 @@ using UnityEngine;
 /// </summary>
 public class PlayerController : MonoBehaviour
 {
-
+    //Stored Variables
     [SerializeField] private EnemyManager enemyManager;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private HUD hud;
@@ -21,7 +20,6 @@ public class PlayerController : MonoBehaviour
     public float comboMultiplier;
     private int damageUpgradeCost = 20;
     private int damageUpgradeAmount = 5;
-    private int futureDamage = 15;
 
     public void UpdateComboMultiplier()
     {
@@ -39,6 +37,8 @@ public class PlayerController : MonoBehaviour
         enemyManager.DamageEnemy(currentDamage);
     }
 
+    //On upgrade damage, the current coins will be deleted based on the price of the upgrade
+    //The cost of the next upgrade will increase, and the players damage will be increased
     public void UpgradeDamage()
     {
         if (currentCoins >= damageUpgradeCost)
@@ -47,7 +47,7 @@ public class PlayerController : MonoBehaviour
             playerDamage += damageUpgradeAmount;
             damageUpgradeCost += 10;
 
-            futureDamage += damageUpgradeAmount;
+            int futureDamage = playerDamage + damageUpgradeAmount;
 
             damageText.text = playerDamage.ToString() + " -> " + futureDamage.ToString();
             buttonText.text = "Upgrade - " + damageUpgradeCost.ToString() + " Coins";
